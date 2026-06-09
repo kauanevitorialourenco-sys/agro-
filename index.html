@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho - Agro Sustentável</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#e8f5e9;
+}
+
+header{
+background:#2e7d32;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+section{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+#bot{
+position:fixed;
+bottom:10px;
+right:10px;
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+width:200px;
+}
+
+#clima{
+position:fixed;
+top:10px;
+right:10px;
+background:white;
+padding:8px;
+border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 Agrinho</h1>
+<p>Agro Forte, Futuro Sustentável</p>
+</header>
+
+<div id="clima">🌞 Sol</div>
+
+<section>
+
+<div class="card">
+<h2>🏢 FAEP</h2>
+<p>
+A FAEP apoia o produtor rural, educação no campo e sustentabilidade no agronegócio.
+</p>
+</div>
+
+<div class="card">
+<h2>🌱 Agro Sustentável</h2>
+<p>
+Produzir alimentos cuidando da água, do solo e da natureza.
+</p>
+</div>
+
+<div class="card">
+<h2>☠️ Agrotóxicos</h2>
+<p>
+Devem ser usados com responsabilidade para não prejudicar o meio ambiente.
+</p>
+</div>
+
+<div class="card">
+<h2>❓ Quiz</h2>
+<p id="q">O que ajuda o meio ambiente?</p>
+
+<button onclick="resposta(true)">🌳 Plantar árvores</button>
+<button onclick="resposta(false)">🔥 Desmatar</button>
+
+<p id="r"></p>
+<p>Pontos: <span id="p">0</span></p>
+</div>
+
+<div class="card">
+<h2>🎮 Jogo</h2>
+<p>Plante árvores clicando:</p>
+
+<button onclick="plantar()">🌱 Plantar</button>
+
+<p id="a">0 árvores</p>
+</div>
+
+</section>
+
+<div id="bot">
+<p>🤖 Eu sou seu guia!</p>
+<p id="fala">Clique em falar</p>
+<button onclick="falar()">Falar</button>
+</div>
+
+<script>
+
+let pontos = 0;
+let arvores = 0;
+let clima = true;
+
+function resposta(certa){
+if(certa){
+pontos++;
+document.getElementById("r").innerHTML="✅ Correto!";
+}else{
+document.getElementById("r").innerHTML="❌ Errado!";
+}
+
+document.getElementById("p").innerHTML=pontos;
+}
+
+function plantar(){
+arvores++;
+document.getElementById("a").innerHTML=arvores+" árvores 🌱";
+}
+
+function falar(){
+let msgs=[
+"O agro sustentável é importante!",
+"A FAEP ajuda o campo!",
+"Plantar árvores protege o planeta!",
+"Use a natureza com respeito!"
+];
+
+document.getElementById("fala")=
+msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+setInterval(()=>{
+clima=!clima;
+document.getElementById("clima").innerHTML=
+clima?"🌞 Sol":"🌧️ Chuva";
+},4000);
+
+</script>
+
+</body>
+</html>
